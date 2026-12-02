@@ -5,7 +5,10 @@ import SongFilterForm from './song-filter-form';
 
 export const dynamic = 'force-dynamic';
 
-const supportedLanguages = ['English', 'Hindi', 'Bengali', 'Nepali'];
+const supportedLanguages = ['Hindi', 'Bengali', 'Nepali', 'English'];
+const languageOrder = new Map(
+  supportedLanguages.map((language, index) => [language.toLowerCase(), index] as const),
+);
 
 export default async function SongsDirectory({
   searchParams,
@@ -36,6 +39,11 @@ export default async function SongsDirectory({
     languageSongs.push(song);
     songsByLanguage.set(song.language, languageSongs);
   }
+  const orderedSongsByLanguage = [...songsByLanguage.entries()].sort(
+    ([firstLanguage], [secondLanguage]) =>
+      (languageOrder.get(firstLanguage.toLowerCase()) ?? supportedLanguages.length) -
+      (languageOrder.get(secondLanguage.toLowerCase()) ?? supportedLanguages.length),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 text-neutral-950 transition-colors duration-300 dark:text-neutral-100 md:px-8 md:py-12">
@@ -74,7 +82,7 @@ export default async function SongsDirectory({
           <p className="text-sm text-neutral-500 dark:text-neutral-400">
             {songs.length} {songs.length === 1 ? 'song' : 'songs'}
           </p>
-          {[...songsByLanguage.entries()].map(([songLanguage, languageSongs]) => (
+          {orderedSongsByLanguage.map(([songLanguage, languageSongs]) => (
             <section key={songLanguage} aria-labelledby={`language-${songLanguage}`}>
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
                 <h2 id={`language-${songLanguage}`} className="text-xl font-bold">
