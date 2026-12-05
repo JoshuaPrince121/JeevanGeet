@@ -37,7 +37,12 @@ export default function InstallButton() {
   }, []);
 
   const handleInstallClick = async () => {
-    if (isIOS) {
+    if (/Android/i.test(navigator.userAgent)) {
+      const downloadLink = document.createElement('a');
+      downloadLink.href = '/downloads/jeevan-geet.apk';
+      downloadLink.download = 'jeevan-geet.apk';
+      downloadLink.click();
+    } else if (isIOS) {
       setShowIOSInstructions(true);
     } else if (deferredPrompt) {
       deferredPrompt.prompt();
@@ -55,7 +60,7 @@ export default function InstallButton() {
 
   return (
     <>
-      <button 
+      <button
         onClick={handleInstallClick}
         className="flex items-center gap-2 rounded-md bg-neutral-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-300"
       >
