@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+*.jks
+key.properties
 
 # debug
 npm-debug.log*
