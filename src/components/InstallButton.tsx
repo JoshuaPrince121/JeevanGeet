@@ -39,7 +39,7 @@ export default function InstallButton() {
   const handleInstallClick = async () => {
     if (/Android/i.test(navigator.userAgent)) {
       const downloadLink = document.createElement('a');
-      downloadLink.href = '/downloads/jeevan-geet.apk?v=2';
+      downloadLink.href = '/downloads/jeevan-geet.apk?v=3';
       downloadLink.download = 'jeevan-geet.apk';
       downloadLink.click();
     } else if (isIOS) {
